@@ -1,5 +1,7 @@
 # Side Hustle Atlas
 
+**Live site:** https://side-hustle-atlas.vercel.app
+
 A guide to 107 side hustles open to people in India, from freelancing and AI work to local gigs. For each hustle it shows how people actually earn, an honest reality check, a step-by-step roadmap, the tools to learn and where to find paying work.
 
 ## Features
