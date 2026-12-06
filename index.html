@@ -251,6 +251,9 @@ table.t tr.hard td{background:var(--warn-soft)}
 .pl{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:10px 20px;align-items:center;padding:18px 20px}
 .pl .pbar{grid-column:1/-1;margin:0}
 .pl .next{grid-column:1/-1;font-size:14px;color:var(--muted)}
+.pl{position:relative;cursor:pointer;transition:border-color .2s,background .2s,transform .2s}
+.pl:hover{border-color:rgba(255,255,255,.26);background:var(--glass-2);transform:translateY(-2px)}
+.pl:focus-within{outline:2px solid var(--peach);outline-offset:2px}
 
 .wmarket{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.25fr);gap:12px 24px;align-items:center}
 .wmarket .chips{grid-column:1/-1}

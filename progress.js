@@ -165,10 +165,11 @@
 .dbar.pre{opacity:.25}
 .dbar span{position:absolute;bottom:-20px;left:50%;transform:translateX(-50%);font-size:10.5px;color:var(--faint);white-space:nowrap}
 .dbars{margin-bottom:22px;border-bottom:1px solid var(--stroke)}
-.drow{padding:14px 16px;display:grid;gap:10px;margin-bottom:10px;background:var(--glass-2)}
+.drow{position:relative;cursor:pointer;transition:border-color .2s;padding:14px 16px;display:grid;gap:10px;margin-bottom:10px;background:var(--glass-2)}
 .drow:last-child{margin-bottom:0}
 .dname{display:flex;align-items:center;gap:10px;justify-content:space-between}
 .dname a{color:var(--ink);font-weight:600;text-decoration:none}
+.drow:hover{border-color:rgba(255,255,255,.26)}
 .dname a:hover{text-decoration:underline}
 .dchip{font-size:12px;padding:3px 10px;border-radius:999px;border:1px solid var(--stroke)}
 .dchip.ok{color:var(--green)} .dchip.mid{color:var(--muted)} .dchip.warn{color:var(--warn);background:var(--warn-soft)}

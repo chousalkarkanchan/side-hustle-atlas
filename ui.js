@@ -366,3 +366,10 @@
 
   render();
 })();
+
+/* Whole plan cards and dashboard rows open their side hustle, not just the "Open" button or the name */
+document.addEventListener("click", e => {
+  const card = e.target.closest(".pl, .drow"); if (!card || e.target.closest("a, button, input, label")) return;
+  if (window.getSelection && String(window.getSelection())) return;      // let people select text
+  const a = card.querySelector('a[href^="#hustle-"]'); if (a) location.hash = a.getAttribute("href");
+});
