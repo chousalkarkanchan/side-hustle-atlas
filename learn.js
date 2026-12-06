@@ -89,7 +89,7 @@
       <div class="chlist">${tr.ch.map(([handle, name, focus], i) => `
         <div class="chcard" data-ch data-handle="${esc(handle)}" data-q="${esc([shortName(h), ...tr.topics].join(" "))}">
           <button type="button" class="chhead" aria-expanded="false" data-chtoggle>
-            <span class="av" style="background:linear-gradient(135deg,${["#F2A65A,#E46A92","#8B7CF6,#5B4BD6","#6CA8F0,#3E6FC2"][i%3]})">${esc(name[0])}</span>
+            <span class="av" style="background:linear-gradient(135deg,${["#F2A65A,#E46A92","#8B7CF6,#5B4BD6","#6CA8F0,#3E6FC2"][i%3]})">${esc(name[0])}<img src="img/ch/${esc(handle)}.jpg" alt="" width="48" height="48" loading="lazy" decoding="async" onerror="this.remove()"></span>
             <span class="chmeta"><b>${esc(name)}</b><span class="muted">@${esc(handle)} · ${esc(focus)}</span></span>
             <span class="chgo">Lessons ▾</span>
           </button>

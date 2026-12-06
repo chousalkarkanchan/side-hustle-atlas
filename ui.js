@@ -24,6 +24,7 @@
     micro:{by:"Joshua Hoehne", id:"RrPJ7LXGdjo", alt:"A close-up of hands holding a phone"},
     hybrid:{by:"Walls.io", id:"c48LB56I_qQ", alt:"A planner notebook next to a keyboard"},
     market:{by:"Yashowardhan Singh", id:"cGot2jFpKIM", alt:"A computer screen showing charts and data"},
+    fit:{by:"Jakub Żerdzicki", id:"TB7aNN4blTQ", alt:"A hand ticking off a checklist in a notebook"},
     journey:{by:"Joris Beugels", id:"F27SYkqYzLA", alt:"A winding road through rocky mountains"},
     reality:{by:"Carolina Bonito", id:"iGAskcHIfVU", alt:"A pen beside a notebook and a cup of coffee"}
   };
@@ -193,7 +194,7 @@
     return `<div class="journey">
       ${rocket(labels, S.qi, "quiz", {lockAhead:true})}
       <section class="glass jpanel ${S.dir>0?"from-right":S.dir<0?"from-left":""}">
-        ${S.qi === 0 ? photo("journey","banner short") : ""}
+        ${S.qi === 0 ? photo("fit","banner short") : ""}
         <div class="qtop" style="margin-bottom:14px"><span>Question ${S.qi+1} of ${n}</span>${S.qi>0?`<button class="linkbtn" type="button" data-act="qback">← Back</button>`:`<a href="#home" class="muted">Cancel</a>`}</div>
         <h2 style="font-size:clamp(22px,3vw,30px);margin-bottom:18px">${esc(q.q)}</h2>
         <div class="qopts" role="group" aria-label="${esc(q.q)}">${q.opts.map(([v,l,d],i) => `<button class="qopt" type="button" id="q-${q.key}-${v}" data-answer="${v}" aria-pressed="${cur===v}" style="animation:pageIn .45s both;animation-delay:${i*.06}s"><b>${esc(l)}</b><span>${esc(d)}</span></button>`).join("")}</div>
