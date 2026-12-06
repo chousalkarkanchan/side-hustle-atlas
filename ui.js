@@ -273,7 +273,7 @@
   viewMarket = function(){
     const hl = ids => ids.map(byId).filter(Boolean).map(h => `<a class="tag" style="text-decoration:none;color:var(--peach)" href="#hustle-${h.id}">${esc(h.name)} →</a>`).join("");
     return journey("market", [
-      {label:"Right now", html: window.liveTrendsHtml ? liveTrendsHtml() : ""},
+      ...(window.liveTrendsHtml && (window.TRENDS_LIVE || document.documentElement.classList.contains("standalone")) ? [{label:"Right now", html: liveTrendsHtml()}] : []),
       {label:"Fastest growing", html:`${photo("market")}<span class="eyebrow">${esc(MARKET.source)}</span><h2>Fastest-growing freelance skills</h2>
         <div class="chart">${barChart(MARKET.growth.map(g => ({label:g.short, value:g.pct})), {h:260, suffix:"%", label:"Year-over-year demand growth by skill"})}</div>
         <p class="muted" style="margin-top:10px">${esc(MARKET.headline)}</p>`},
