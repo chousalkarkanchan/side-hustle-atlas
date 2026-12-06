@@ -96,6 +96,7 @@ nav.menu .count{margin-left:auto;font-size:12px;font-weight:700;background:var(-
 .tag.Growing{background:rgba(107,216,168,.14);color:var(--green);border-color:transparent}
 .tag.Steady{background:rgba(169,210,247,.13);color:var(--sky);border-color:transparent}
 .tag.Crowded{background:rgba(242,178,74,.14);color:var(--warn);border-color:transparent}
+.tag.Hot{background:linear-gradient(135deg,rgba(242,166,90,.28),rgba(228,106,146,.28));color:#FFD3B0;border-color:transparent}
 .tag.india{background:rgba(247,197,159,.14);color:var(--peach);border-color:transparent}
 .fit{font-size:12.5px;font-weight:700;padding:3px 10px;border-radius:999px;background:var(--sky);color:var(--sky-ink);white-space:nowrap;font-variant-numeric:tabular-nums}
 .fit.low{background:var(--glass-2);color:var(--muted)}
@@ -731,7 +732,7 @@ function fitBadge(r){ if (!r) return ""; if (r.blockers.length) return `<span cl
 function card(h){
   const c = CAT[h.cat];
   return `<a class="hc glass" href="#hustle-${h.id}">
-    <div class="row"><span class="cl"><i style="background:linear-gradient(${c.grad[0]},${c.grad[1]})"></i>${esc(c.short)}</span>${fitBadge(fitOf(h)) || `<span class="tag ${h.trend}">${h.trend}</span>`}</div>
+    <div class="row"><span class="cl"><i style="background:linear-gradient(${c.grad[0]},${c.grad[1]})"></i>${esc(c.short)}</span>${fitBadge(fitOf(h)) || (window.trendTag ? trendTag(h) : `<span class="tag ${h.trend}">${h.trend}</span>`)}</div>
     <h3>${esc(h.name)}</h3>
     <p>${esc(h.blurb)}</p>
     <p class="how"><span class="muted">How people earn:</span> ${esc(h.how)}</p>
@@ -830,7 +831,7 @@ function barChart(items, opts = {}){
 /* ---------- Views ---------- */
 /* Four skills to learn and earn from fastest, ranked from the catalogue's own signals */
 function trendingSkills(){
-  const score = h => (h.wk<=2?3:h.wk<=4?2:h.wk<=6?1:0) + (h.skills.includes("none")?1:0) + (h.invest===0?1:0);
+  const score = h => (h.wk<=2?3:h.wk<=4?2:h.wk<=6?1:0) + (h.skills.includes("none")?1:0) + (h.invest===0?1:0) + (h.pulse ? (h.pulse.tag==="Hot"?3:h.pulse.tag==="Rising"?1.5:h.pulse.tag==="Cooling"?-2:0) : 0);
   const picked = [], groups = new Set();
   H.filter(h => ["services","ai"].includes(h.cat) && h.trend==="Growing" && h.invest<=1)
     .sort((a,b) => score(b)-score(a) || a.wk-b.wk)
@@ -960,7 +961,7 @@ function viewDetail(id){
   <div class="glass dhead">
     <div class="top"><h1>${esc(h.name)}</h1>
       <button class="pill ${inPlan(h.id)?"saved":"warm"}" type="button" data-act="plan" data-id="${h.id}">${inPlan(h.id)?"✓ In my plan":"+ Add to my plan"}</button></div>
-    <div class="chips"><span class="tag">${esc(c.name)}</span><span class="tag">${esc(SK[h.sg].name)}</span><span class="tag ${h.trend}">${h.trend}</span>${fitBadge(r)}</div>
+    <div class="chips"><span class="tag">${esc(c.name)}</span><span class="tag">${esc(SK[h.sg].name)}</span>${window.trendTag ? trendTag(h, true) : `<span class="tag ${h.trend}">${h.trend}</span>`}${fitBadge(r)}</div>
     <p class="lead">${esc(h.blurb)}</p>
     <p class="why">${why}</p>
     <p class="why" data-needs-counts hidden>On Side Hustle Atlas: <b style="color:var(--ink)"><span data-count="${h.id}" data-kind="learn">–</span> learning</b> this · <b style="color:var(--green)"><span data-count="${h.id}" data-kind="paid">–</span> got their first paid work</b></p>
@@ -1638,6 +1639,8 @@ Hustle data: ${JSON.stringify(Atlas.detail(h))}`;
 <script src="hphotos.js"></script>
 <script src="ui.js"></script>
 <script src="progress.js"></script>
+<script src="trends-core.js"></script>
+<script src="trends.js"></script>
 <script src="auth.js"></script>
 </body>
 </html>

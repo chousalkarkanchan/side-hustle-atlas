@@ -97,7 +97,7 @@
   card = function(h){
     const c = CAT[h.cat];
     return `<div class="hcw"><a class="hc glass" href="#hustle-${h.id}">
-      <div class="row"><span class="cl"><i style="background:linear-gradient(${c.grad[0]},${c.grad[1]})"></i>${esc(c.short)}</span>${fitBadge(fitOf(h)) || `<span class="tag ${h.trend}">${h.trend}</span>`}</div>
+      <div class="row"><span class="cl"><i style="background:linear-gradient(${c.grad[0]},${c.grad[1]})"></i>${esc(c.short)}</span>${fitBadge(fitOf(h)) || (window.trendTag ? trendTag(h) : `<span class="tag ${h.trend}">${h.trend}</span>`)}</div>
       <h3>${esc(h.name)}</h3>
       <p class="clamp">${esc(h.blurb)}</p>
       <div class="meta"><span>First ₹ <b>${esc(h.speed)}</b></span><span>Start <b>${INVEST[h.invest]}</b></span></div>
@@ -150,7 +150,7 @@
     const similar = H.filter(x => x.cat===h.cat && x.id!==h.id).slice(0,3);
     const chapters = [
       {label:"Intro", html:`${hphoto(h)}<span class="eyebrow">${esc(c.name)} · ${esc(SK[h.sg].name)}</span>
-        <div class="chips"><span class="tag ${h.trend}">${h.trend}</span>${fitBadge(r)}</div>
+        <div class="chips">${window.trendTag ? trendTag(h, true) : `<span class="tag ${h.trend}">${h.trend}</span>`}${fitBadge(r)}</div>
         <h1 class="bigname">${esc(h.name)}</h1>
         <p class="say" style="color:var(--muted)">${esc(h.blurb)}</p>
         <div class="kpis4">${[["First income",h.speed],["Typical earnings",h.earn],["Start cost",INVEST[h.invest]],["Time needed",hoursText(h.hours)]]
@@ -273,6 +273,7 @@
   viewMarket = function(){
     const hl = ids => ids.map(byId).filter(Boolean).map(h => `<a class="tag" style="text-decoration:none;color:var(--peach)" href="#hustle-${h.id}">${esc(h.name)} →</a>`).join("");
     return journey("market", [
+      {label:"Right now", html: window.liveTrendsHtml ? liveTrendsHtml() : ""},
       {label:"Fastest growing", html:`${photo("market")}<span class="eyebrow">${esc(MARKET.source)}</span><h2>Fastest-growing freelance skills</h2>
         <div class="chart">${barChart(MARKET.growth.map(g => ({label:g.short, value:g.pct})), {h:260, suffix:"%", label:"Year-over-year demand growth by skill"})}</div>
         <p class="muted" style="margin-top:10px">${esc(MARKET.headline)}</p>`},
