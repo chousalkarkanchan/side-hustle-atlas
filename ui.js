@@ -33,6 +33,12 @@
     const p = PHOTOS[k]; if (!p) return "";
     return `<figure class="ph ${cls}"><img src="img/${k}.jpg" alt="${esc(p.alt)}" loading="lazy" decoding="async"><figcaption>${credit(k)}</figcaption></figure>`;
   }
+  /* Hustle-specific photo, falling back to its category photo */
+  function hphoto(h){
+    const p = (window.HPHOTOS || {})[h.id]; if (!p) return photo(h.cat);
+    const utm = "?utm_source=side_hustle_atlas&utm_medium=referral";
+    return `<figure class="ph banner"><img src="img/h/${h.id}.jpg" alt="${esc(p.alt)}" loading="lazy" decoding="async"><figcaption>Photo: <a href="https://unsplash.com/@${p.u}${utm}" target="_blank" rel="noopener">${esc(p.by)}</a> on <a href="https://unsplash.com/${utm}" target="_blank" rel="noopener">Unsplash</a></figcaption></figure>`;
+  }
   const bgImg = k => PHOTOS[k] ? `<img class="bgimg" src="img/${k}.jpg" alt="" loading="lazy" decoding="async">` : "";
 
   /* ---------- Components ---------- */
@@ -142,7 +148,7 @@
     const why = r ? (r.blockers.length ? r.blockers.map(x => `<span class="no">${esc(x)}</span>`).join(" · ") : r.reasons.slice(0,3).map(esc).join(" · ")) : `<a href="#quiz">Take the quiz</a> to see your fit.`;
     const similar = H.filter(x => x.cat===h.cat && x.id!==h.id).slice(0,3);
     const chapters = [
-      {label:"Intro", html:`${photo(h.cat)}<span class="eyebrow">${esc(c.name)} · ${esc(SK[h.sg].name)}</span>
+      {label:"Intro", html:`${hphoto(h)}<span class="eyebrow">${esc(c.name)} · ${esc(SK[h.sg].name)}</span>
         <div class="chips"><span class="tag ${h.trend}">${h.trend}</span>${fitBadge(r)}</div>
         <h1 class="bigname">${esc(h.name)}</h1>
         <p class="say" style="color:var(--muted)">${esc(h.blurb)}</p>
