@@ -445,6 +445,52 @@ body::after{content:"";position:fixed;inset:-25%;z-index:-1;pointer-events:none;
 .gnote{display:none}
 @media (max-width:860px){.two,.duo{grid-template-columns:minmax(0,1fr)}.kpis4,.counters{grid-template-columns:repeat(2,minmax(0,1fr))}.jpanel{padding:20px}}
 
+/* Learn: YouTube channels and lessons */
+.chlist{display:flex;flex-direction:column;gap:10px}
+.chcard{border-radius:16px;background:rgba(0,0,0,.22);border:1px solid var(--stroke);overflow:hidden;transition:border-color .2s}
+.chcard.open{border-color:rgba(242,166,90,.45)}
+.chhead{display:flex;align-items:center;gap:14px;width:100%;padding:14px 16px;background:none;border:0;color:var(--ink);font:inherit;text-align:left;cursor:pointer}
+.chhead:hover .chgo{color:var(--peach)}
+.chmeta{display:flex;flex-direction:column;min-width:0;margin-right:auto}
+.chmeta b{font-size:15.5px}.chmeta .muted{font-size:13px}
+.chgo{font-size:13px;font-weight:600;color:var(--muted);white-space:nowrap}
+.chbody{padding:0 16px 16px}
+.lessons{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:6px;counter-reset:l}
+.lessons a{display:grid;grid-template-columns:28px minmax(0,1fr) auto;align-items:center;gap:10px;padding:10px 12px;border-radius:12px;background:var(--glass);border:1px solid var(--stroke);color:var(--ink);text-decoration:none;font-size:14.5px;animation:pageIn .4s both}
+.lessons a:hover{border-color:rgba(238,122,156,.5);background:var(--glass-2)}
+.lessons .play{width:28px;height:28px;border-radius:50%;display:grid;place-items:center;background:#E0423A;color:#fff;font-size:11px}
+.lessons small{color:var(--faint);font-size:12px}
+/* Assessment */
+.quizform{display:flex;flex-direction:column;gap:14px;margin-top:8px}
+.qq{border:1px solid var(--stroke);border-radius:16px;padding:14px 16px;margin:0;background:rgba(0,0,0,.2)}
+.qq legend{padding:0 4px;font-weight:600;font-size:15px;display:flex;gap:10px;align-items:flex-start}
+.qn{flex:none;width:24px;height:24px;border-radius:50%;display:grid;place-items:center;font-size:12px;background:rgba(169,210,247,.15);color:var(--sky)}
+.qq label{display:flex;gap:10px;align-items:flex-start;padding:8px 6px;border-radius:10px;cursor:pointer;font-size:14.5px}
+.qq label:hover{background:var(--glass)}
+.qq input{accent-color:var(--amber);margin-top:3px;flex:none}
+.scorebox{display:flex;align-items:center;gap:16px;padding:16px 20px;border-radius:16px;margin:6px 0 16px;animation:pop .6s cubic-bezier(.2,1.6,.4,1) both}
+.scorebox b{font-family:var(--display);font-size:34px}
+.scorebox.good{background:rgba(107,216,168,.12);border:1px solid rgba(107,216,168,.35);color:var(--green)}
+.scorebox.mid{background:var(--warn-soft);border:1px solid rgba(242,178,74,.3);color:var(--warn)}
+.scorebox span{color:var(--ink)}
+.sheet{margin:0 0 16px;padding-left:20px;display:flex;flex-direction:column;gap:12px}
+.sheet li{display:flex;flex-direction:column;gap:3px;font-size:14.5px;padding-left:4px}
+.sheet li.ok span:first-of-type{color:var(--green)}
+.sheet li.no span:first-of-type{color:var(--rose)}
+.sheet .right{color:var(--green)}
+/* Get work */
+.platgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:12px}
+.plat{display:flex;flex-direction:column;gap:6px;padding:16px;border-radius:16px;text-decoration:none;color:var(--ink);background:rgba(0,0,0,.22);border:1px solid var(--stroke);transition:transform .2s,border-color .2s}
+.plat:hover{transform:translateY(-3px);border-color:rgba(169,210,247,.5)}
+.plat .kind{font-size:11.5px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--faint)}
+.plat b{font-size:16px}
+.plat .go{margin-top:auto;font-size:13px;font-weight:600;color:var(--sky)}
+.livejobs{margin-top:18px}
+.jobs{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:8px}
+.jobs a{display:flex;flex-direction:column;gap:2px;padding:12px 14px;border-radius:12px;background:rgba(0,0,0,.22);border:1px solid var(--stroke);color:var(--ink);text-decoration:none;animation:pageIn .4s both}
+.jobs a:hover{border-color:rgba(107,216,168,.5)}
+.jobs span{font-size:13.5px;color:var(--muted)}.jobs small{font-size:12px;color:var(--faint)}
+
 /* Trending skills */
 .trend4{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
 .tcard{display:flex;flex-direction:column;gap:8px;padding:16px;border-radius:16px;text-decoration:none;color:var(--ink);background:rgba(0,0,0,.22);border:1px solid var(--stroke);transition:border-color .15s,transform .15s}
@@ -455,7 +501,7 @@ body::after{content:"";position:fixed;inset:-25%;z-index:-1;pointer-events:none;
 .tcard .go,.mentor .go{margin-top:auto;font-size:13px;font-weight:600;color:var(--peach)}
 
 /* AI mentors */
-.mentors{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
+.mentors{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
 .mentor{display:flex;flex-direction:column;align-items:flex-start;gap:6px;padding:18px;text-align:left;font:inherit;color:var(--ink);cursor:pointer;transition:border-color .15s,transform .15s}
 .mentor:hover{border-color:rgba(255,255,255,.28);transform:translateY(-2px)}
 .av{width:44px;height:44px;border-radius:50%;display:grid;place-items:center;font-family:var(--display);font-weight:700;font-size:18px;color:#fff;flex:none}
@@ -526,7 +572,8 @@ body::after{content:"";position:fixed;inset:-25%;z-index:-1;pointer-events:none;
   .gsearch{flex:1 1 100%;order:3}
   .chatdock{left:0;padding-left:max(16px,env(safe-area-inset-left,0px))}
 }
-@media (max-width:1100px){ .trend4,.mentors{grid-template-columns:repeat(2,minmax(0,1fr))} }
+@media (max-width:1100px){ .trend4{grid-template-columns:repeat(2,minmax(0,1fr))} }
+@media (max-width:860px){ .mentors{grid-template-columns:minmax(0,1fr)} }
 @media (max-width:520px){ .trend4,.mentors{grid-template-columns:minmax(0,1fr)} }
 @media (max-width:520px){
   .stats{grid-template-columns:minmax(0,1fr)}
@@ -1101,6 +1148,7 @@ function render(){
   else if (route==="agents") html = viewAgents();
   else if (route==="genai") html = viewGenAI();
   else if (route==="market") html = viewMarket();
+  else if (route.startsWith("jobs-") && window.viewJobs){ html = viewJobs(route.slice(5)); nav = "explore"; title = "Openings"; }
   else if (route==="plan") html = viewPlan();
   else { html = viewHome(); nav = "home"; title = "Overview"; }
   $("app").innerHTML = html;
@@ -1401,14 +1449,13 @@ ${catalogueIndex()}`;
     writing:"an engineering degree and an IT job", marketing:"teaching at a school", business:"a five-year career break at home",
     teaching:"a corporate HR job", selling:"college, with very little money to start", ai:"a commerce background with no coding experience", none:"losing a job and needing income fast"};
   const ARCH = [
-    {title:"Career switcher", names:["Rohan","Sneha","Arjun","Priya","Vikram","Ananya"], line: h => "Came in from " + FROM[h.sg],
-     persona: h => `You switched into this work from ${FROM[h.sg]}. You remember being a beginner: what confused you, the exact steps that worked, how you got your first paid work, and how you used your old background as an advantage.`},
-    {title:"Industry professional", names:["Meera","Rajiv","Kavita","Suresh","Farah","Anil"], line: () => "10+ years in the field",
-     persona: () => `You have more than 10 years of professional experience in this field and a formal background in it. You care about craft, quality, fundamentals, and what separates average work from work clients pay well for.`},
-    {title:"Works in a company", names:["Kabir","Ishita","Nikhil","Pooja","Dev","Aisha"], line: () => "Knows what employers and clients expect",
-     persona: () => `You work full-time inside a company in this field (an agency, a startup or a brand). You know what employers and clients expect, how teams review work, how they hire freelancers, and what gets a portfolio or proposal shortlisted.`},
-    {title:"Tool explorer", names:["Zoya","Aditya","Tanvi","Rahul","Neha","Sameer"], line: () => "Has tried every tool and AI shortcut",
-     persona: () => `You love trying every tool and AI shortcut for this work. You know which tools are free or paid, fast workflows, templates and automations, and how to learn a new tool in a weekend.`}
+    /* Three mentors per skill: hard-skill practice, experiments with tools, and soft skills */
+    {title:"Hands-on practitioner", names:["Rohan","Sneha","Arjun","Priya","Vikram","Ananya"], line: () => "Practical skills · does this work for clients every day",
+     persona: h => `You do this work hands-on for paying clients every day, after switching in from ${FROM[h.sg]}. You teach the practical hard skills step by step: exactly how to do the task, what good output looks like, how to fix common mistakes, and how to practise so it sticks.`},
+    {title:"Experimenter", names:["Zoya","Aditya","Tanvi","Rahul","Neha","Sameer"], line: () => "Tools & experiments · tries new methods and AI",
+     persona: () => `You love experimenting: you try every new tool, AI shortcut, template and workflow for this work and keep what actually saves time. You suggest small experiments the learner can run this week, compare free and paid tools honestly, and explain how to learn a new tool fast.`},
+    {title:"Soft-skills coach", names:["Meera","Kabir","Kavita","Nikhil","Farah","Dev"], line: () => "Soft skills · clients, pricing and confidence",
+     persona: () => `You coach the soft skills of this work: talking to clients, writing proposals and messages, pricing, handling feedback and rejection, staying consistent, and building confidence. You give scripts and examples the learner can copy and adapt.`}
   ];
   const GRADS = [["#F2A65A","#E46A92"],["#8B7CF6","#5B4BD6"],["#6CA8F0","#3E6FC2"],["#5FD3A0","#2E9C72"]];
   const hash = s => [...s].reduce((a,c) => (a*31 + c.charCodeAt(0)) >>> 0, 7);
@@ -1416,8 +1463,8 @@ ${catalogueIndex()}`;
 
   window.mentorSection = function(h){
     return `<section style="margin-top:22px">
-      <div class="ghead"><h2 style="font-size:19px">Talk to AI mentors</h2><span class="n">Four perspectives on ${esc(h.name)}</span></div>
-      <p class="gnote">Hear each mentor's story, then ask them anything while you learn. They are AI characters, not real people; their advice is built on this page's roadmap and data.</p>
+      <div class="ghead"><h2 style="font-size:19px">Ask your mentors, 24/7</h2><span class="n">Three AI mentors for ${esc(h.name)}</span></div>
+      <p class="muted" style="margin:4px 0 14px;font-size:14px">Stuck while learning? Hear a mentor's story, then ask them anything, any time, in your own language. They are AI characters, not real people; their advice is built on this page's roadmap and data.</p>
       <div class="mentors">${ARCH.map((a,i) => { const n = mentorName(h,i), saved = loadThread(h.id,i);
         return `<button type="button" class="mentor glass" data-mentor="${i}" data-hustle="${h.id}">
           <span class="av" style="background:linear-gradient(135deg,${GRADS[i][0]},${GRADS[i][1]})">${n[0]}</span>
@@ -1430,7 +1477,7 @@ ${catalogueIndex()}`;
   };
 
   /* thread storage: this device first, then the viewer's private account doc */
-  const tkey = (id,i) => `${id}-${i}`;
+  const tkey = (id,i) => `${id}-v2-${i}`;  /* v2: the three-mentor set */
   function loadThread(id,i){ const t = load("sha-m-" + tkey(id,i), null); return t && typeof t === "object" ? t : null; }
   let shared = {sample:null, db:null, uid:null};
   async function remoteThread(id,i){
@@ -1572,6 +1619,7 @@ Hustle data: ${JSON.stringify(Atlas.detail(h))}`;
   });
 })();
 </script>
+<script src="learn.js"></script>
 <script src="ui.js"></script>
 </body>
 </html>

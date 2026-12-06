@@ -142,32 +142,32 @@
     const why = r ? (r.blockers.length ? r.blockers.map(x => `<span class="no">${esc(x)}</span>`).join(" · ") : r.reasons.slice(0,3).map(esc).join(" · ")) : `<a href="#quiz">Take the quiz</a> to see your fit.`;
     const similar = H.filter(x => x.cat===h.cat && x.id!==h.id).slice(0,3);
     const chapters = [
-      {label:"Idea", html:`${photo(h.cat)}<span class="eyebrow">${esc(c.name)} · ${esc(SK[h.sg].name)}</span>
+      {label:"Intro", html:`${photo(h.cat)}<span class="eyebrow">${esc(c.name)} · ${esc(SK[h.sg].name)}</span>
         <div class="chips"><span class="tag ${h.trend}">${h.trend}</span>${fitBadge(r)}</div>
         <h1 class="bigname">${esc(h.name)}</h1>
         <p class="say" style="color:var(--muted)">${esc(h.blurb)}</p>
         <div class="kpis4">${[["First income",h.speed],["Typical earnings",h.earn],["Start cost",INVEST[h.invest]],["Time needed",hoursText(h.hours)]]
           .map(([a,b],i) => `<div class="kpi4" style="animation:pageIn .5s both;animation-delay:${.1+i*.07}s"><span>${a}</span><b>${esc(b)}</b></div>`).join("")}</div>
-        <p class="why">${why}</p>${countsLine(h.id)}`},
-      {label:"Money", html:`<div class="two">
-          <div class="statement"><span class="eyebrow">How the money comes in</span><p class="say">${esc(h.how)}</p></div>
-          <div class="statement amber"><span class="eyebrow">Reality check</span><p class="say">${esc(h.reality)}</p></div></div>
-        ${h.flags ? `<div class="flag" style="margin-top:16px"><b>Watch out:</b> ${esc(h.flags)}</div>` : ""}`},
+        <p class="why">${why}</p>${countsLine(h.id)}
+        <span class="eyebrow" style="margin-top:22px">Scope of this field</span>
+        ${Learn.scopeHtml(h)}
+        <div class="statement amber" style="margin-top:14px"><span class="eyebrow">Reality check</span><p class="say">${esc(h.reality)}</p></div>
+        ${h.flags ? `<div class="flag" style="margin-top:14px"><b>Watch out:</b> ${esc(h.flags)}</div>` : ""}`},
       {label:"Roadmap", html:`<div class="ghead" style="justify-content:space-between"><h2 style="margin:0">Your roadmap</h2><span class="tag">${k} of ${n} done</span></div>
         <p class="muted" style="margin:6px 0 18px">Tick each step when you finish it. The line fills as you go.</p>
         <ol class="rm" style="--fill:${fillFrom}" data-fill="${fillTo}"><span class="rmfill" aria-hidden="true"></span>
           ${h.steps.map(([w,t],i) => `<li class="${sd.includes(i)?"done":""}" style="--i:${i}"><button type="button" class="chk" data-stepdone="${h.id}" data-i="${i}" aria-pressed="${sd.includes(i)}" aria-label="${sd.includes(i)?"Mark not done":"Mark done"}: ${esc(w)}"></button><div><span class="when">${esc(w)}</span><span class="what">${esc(t)}</span></div></li>`).join("")}
         </ol>
         ${n && k===n ? `<div class="complete">Roadmap complete. Track your milestones in the last step.</div>` : ""}`},
-      {label:"Learn", html:`<h2>Learn the skill</h2>
-        ${h.tools.length ? `<span class="eyebrow">Tools people use</span><div class="toolchips" style="margin-bottom:20px">${h.tools.map(t => `<span>${esc(t)}</span>`).join("")}</div>` : ""}
-        <span class="eyebrow">Free videos & references</span><ul class="links">${h.learn.map(linkRow).join("")}</ul>`},
-      {label:"Find work", html:`<h2>Where to find paying work</h2>
-        <ul class="links">${h.where.map(linkRow).join("")}</ul>
-        <div class="statement" style="margin-top:18px"><span class="eyebrow">Getting paid</span><p style="color:var(--muted)">${esc(h.pay)}</p></div>`},
+      {label:"Learn", html:`<h2>Start learning</h2>
+        ${Learn.channelsHtml(h)}
+        ${h.tools.length ? `<span class="eyebrow" style="margin-top:24px">Tools you'll use</span><div class="toolchips" style="margin-bottom:20px">${h.tools.map(t => `<span>${esc(t)}</span>`).join("")}</div>` : ""}
+        <span class="eyebrow" style="margin-top:6px">Free courses & references</span><ul class="links">${h.learn.map(linkRow).join("")}</ul>`},
       /* AI mentors need Claude, so the step is left out when the site runs standalone */
       ...(document.documentElement.classList.contains("standalone") ? [] :
         [{label:"Mentors", html: typeof mentorSection === "function" ? mentorSection(h) : `<p class="muted">Mentors are loading…</p>`}]),
+      {label:"Assessment", html: Learn.assessHtml(h)},
+      {label:"Get work", html: Learn.workHtml(h)},
       {label:"Progress", html:`<h2>Track your progress · ${pct}%</h2>
         <div class="pbar" style="height:10px;margin-bottom:16px"><i style="width:${pct}%"></i></div>
         <div class="progress">${ms.map((m,i) => `<label><input type="checkbox" id="ms-${h.id}-${i}" data-ms="${h.id}" value="${i}" ${done.includes(i)?"checked":""}>${esc(m)}</label>`).join("")}</div>
