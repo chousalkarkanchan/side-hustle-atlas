@@ -87,13 +87,14 @@
     return `<span class="eyebrow">Trending channels · ${esc(tr.name)}</span>
       <p class="muted" style="margin:-4px 0 14px">Pick a channel to see its lessons. Each lesson opens that channel's videos on YouTube in a new tab.</p>
       <div class="chlist">${tr.ch.map(([handle, name, focus], i) => `
-        <div class="chcard" data-ch>
+        <div class="chcard" data-ch data-handle="${esc(handle)}" data-q="${esc([shortName(h), ...tr.topics].join(" "))}">
           <button type="button" class="chhead" aria-expanded="false" data-chtoggle>
             <span class="av" style="background:linear-gradient(135deg,${["#F2A65A,#E46A92","#8B7CF6,#5B4BD6","#6CA8F0,#3E6FC2"][i%3]})">${esc(name[0])}</span>
             <span class="chmeta"><b>${esc(name)}</b><span class="muted">@${esc(handle)} · ${esc(focus)}</span></span>
             <span class="chgo">Lessons ▾</span>
           </button>
           <div class="chbody" hidden>
+            <div class="vids" hidden></div>
             <ol class="lessons">${ls.map(t => `<li><a href="${YT(handle)}/search?query=${encodeURIComponent(t)}" target="_blank" rel="noopener"><span class="play" aria-hidden="true">▶</span><span>${esc(t.charAt(0).toUpperCase() + t.slice(1))}</span><small>Opens YouTube ↗</small></a></li>`).join("")}</ol>
             <a class="pill glass" style="margin-top:10px" href="${YT(handle)}/videos" target="_blank" rel="noopener">All videos from ${esc(name)} ↗</a>
           </div>
@@ -104,7 +105,33 @@
     const card = b.closest("[data-ch]"), body = card.querySelector(".chbody"), open = body.hidden;
     body.hidden = !open; b.setAttribute("aria-expanded", open); card.classList.toggle("open", open);
     b.querySelector(".chgo").textContent = open ? "Close ▴" : "Lessons ▾";
+    if (open) loadVideos(card);
   });
+
+  /* Real videos from the channel, through the site's own /api/videos function (Vercel only; needs YOUTUBE_API_KEY).
+     Inside Claude, or when the key isn't set, the lesson links above are shown on their own. */
+  const vidCache = {};
+  async function loadVideos(card){
+    if (!document.documentElement.classList.contains("standalone") || !/^https?:$/.test(location.protocol)) return;
+    const box = card.querySelector(".vids"); if (!box || box.dataset.state) return;
+    const key = card.dataset.handle + "|" + card.dataset.q;
+    box.dataset.state = "loading"; box.hidden = false;
+    box.innerHTML = `<span class="eyebrow">Relevant videos</span><p class="muted" style="font-size:13.5px">Loading videos…</p>`;
+    try {
+      const data = vidCache[key] || await fetch(`/api/videos?handle=${encodeURIComponent(card.dataset.handle)}&q=${encodeURIComponent(card.dataset.q)}&max=6`).then(r => r.ok ? r.json() : Promise.reject(r.status));
+      vidCache[key] = data;
+      const vids = (data.videos || []).filter(v => /^[\w-]{6,20}$/.test(v.id));
+      if (!vids.length) throw 0;
+      box.dataset.state = "done";
+      box.innerHTML = `<span class="eyebrow">Relevant videos from this channel</span><div class="vidgrid">${vids.map(v => `
+        <a class="vid" href="https://www.youtube.com/watch?v=${v.id}" target="_blank" rel="noopener">
+          <span class="thumb"><img src="${/^https:\/\/i\.ytimg\.com\//.test(v.thumb) ? esc(v.thumb) : `https://i.ytimg.com/vi/${v.id}/mqdefault.jpg`}" alt="" loading="lazy"><span class="play" aria-hidden="true">▶</span></span>
+          <b>${esc(v.title)}</b>${v.published ? `<small>${esc(new Date(v.published).toLocaleDateString("en-IN", {month:"short", year:"numeric"}))} · Opens YouTube ↗</small>` : ""}
+        </a>`).join("")}</div><span class="eyebrow" style="margin-top:14px">Or browse by topic</span>`;
+    } catch (e) {
+      box.dataset.state = "off"; box.hidden = true; box.innerHTML = "";
+    }
+  }
 
   /* ---------- Scope ---------- */
   function scopeHtml(h){
