@@ -63,6 +63,8 @@
   const stepOf = (id, i) => { const h = byId(id); return h && MILESTONES[h.cat] ? MILESTONES[h.cat][i] : "a step"; };
   const TEXT = {
     join: () => "Joined Side Hustle Atlas",
+    signup: () => "Created your account",
+    signin: () => "Signed in on this device",
     quiz: () => "Finished the Find my fit quiz",
     plan_add: e => `Added <b>${esc(nameOf(e.id))}</b> to the plan`,
     plan_remove: e => `Removed ${esc(nameOf(e.id))} from the plan`,
@@ -73,7 +75,7 @@
     video: e => e.id ? `Watched a lesson for ${esc(nameOf(e.id))}` : "Watched a lesson",
     view: e => `Explored ${esc(nameOf(e.id))}`
   };
-  const KEY = new Set(["join","quiz","plan_add","step_done","assess"]);   // shown in the timeline
+  const KEY = new Set(["join","signup","quiz","plan_add","step_done","assess"]);   // shown in the timeline
 
   function streak(activeDays){
     let n = 0, d = sod(Date.now());
@@ -82,9 +84,16 @@
     return n;
   }
 
+  function acctNote(){
+    const A = window.SHA_ACCOUNT;
+    if (A && A.user) return `<p class="muted" style="font-size:12.5px">Saved to your account (${esc(A.user.email)}), so it's the same on every device you sign in on.</p>`;
+    if (A) return `<div class="glass panel acctnote"><div><h3 style="font-size:16px;color:var(--ink)">Keep this progress safe</h3><p class="muted" style="margin:4px 0 0">Right now it's saved on this device only. Create a free account to keep it on every device.</p></div><button class="pill warm" type="button" data-auth="open">Create account</button></div>`;
+    return `<p class="muted" style="font-size:12.5px">Saved on this device only. Clearing your browser data resets this dashboard.</p>`;
+  }
+
   window.viewProgress = function(){
     const today = sod(Date.now()), dnum = dayNo(Date.now());
-    const acts = log.filter(e => e.type !== "visit" && e.type !== "join");
+    const acts = log.filter(e => !["visit","join","signup","signin"].includes(e.type));
     const activeDays = new Set(log.filter(e => e.type !== "join").map(e => sod(e.t)));
     const steps = Object.values(S.progress).reduce((n, a) => n + a.length, 0);
     const best = load("sha-assess", {}), bestArr = Object.values(best);
@@ -138,7 +147,7 @@
         ${rows || `<p class="muted">Nothing in your plan yet. <a href="#explore" style="color:var(--peach)">Pick a side hustle</a> and add it to start tracking.</p>`}</div>
       <div class="glass panel"><div class="dhead"><h3>Timeline</h3><span class="muted">Key moments, newest first</span></div>
         <ul class="dtl">${tl}</ul></div>
-      <p class="muted" style="font-size:12.5px">Saved on this device only. Clearing your browser data resets this dashboard.</p>
+      ${acctNote()}
     </div>`;
   };
 
